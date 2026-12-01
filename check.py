@@ -3,7 +3,7 @@ import sys
 import requests
 from playwright.sync_api import sync_playwright
 
-TARGET_URL = os.environ.get("TARGET_URL", "https://www.gopower.tw/goodsview.php?g_id=Z0281").strip()
+TARGET_URL = os.environ.get("TARGET_URL", "https://www.gopower.tw/goodsview.php?g_id=Z0278").strip()
 SOLD_OUT_TEXT = os.environ.get("SOLD_OUT_TEXT", "售完").strip()
 IN_STOCK_TEXT = os.environ.get("IN_STOCK_TEXT", "兌換").strip()
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
@@ -69,7 +69,7 @@ def main() -> None:
 
     if SOLD_OUT_TEXT and not has_sold_out:
         msg = (
-            f"🔔 GoPower Z0281 缺貨字樣「{SOLD_OUT_TEXT}」已消失，疑似補貨！\n"
+            f"🔔 GoPower Z0278 缺貨字樣「{SOLD_OUT_TEXT}」已消失，疑似補貨！\n"
             f"「{IN_STOCK_TEXT}」出現：{has_in_stock}\n"
             f"網址：{TARGET_URL}"
         )
